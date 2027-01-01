@@ -97,7 +97,8 @@ class Installer(unittest.TestCase):
             expected=(base/dir/"skills/love",base/dir/".love-manager")
             self.assertEqual(manager.managed_paths(host,"user",home=self.base),expected)
             self.assertEqual(manager.managed_paths(host,"project",self.base),expected)
-        self.assertEqual(manager.managed_paths("generic","user",generic_root=self.base/"skills"),
+        # Generic roots intentionally reject symlink ancestors (macOS /var).
+        self.assertEqual(manager.managed_paths("generic","user",generic_root=base/"skills"),
                          (base/"skills/love",base/".love-manager/skills"))
     def test_install_status(self):
         self.assertEqual(manager.status(self.target),"not installed")
@@ -142,6 +143,8 @@ class Installer(unittest.TestCase):
         try:self.target.symlink_to(outside,target_is_directory=True)
         except OSError:self.skipTest("symlink privilege unavailable")
         with self.assertRaises(manager.InstallError):self.install()
+        with self.assertRaises(manager.InstallError):
+            manager.managed_paths("generic","user",generic_root=self.target)
         self.assertTrue(outside.exists())
     def test_hash(self):
         files=dict(self.f);files["SKILL.md"]+=b"changed"
