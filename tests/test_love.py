@@ -89,10 +89,16 @@ class Installer(unittest.TestCase):
     def install(self):manager.activate(self.target,self.state,self.m,self.f)
     def next(self):return {**self.m,"version":"0.1.3"},self.f
     def test_paths(self):
+        # Windows may expose the temporary directory through an 8.3 alias.
+        # The installer returns canonical absolute paths; compare both target
+        # and manager state against the resolved base, without weakening checks.
+        base=self.base.resolve()
         for host,dir in [("codex",".agents"),("claude-code",".claude")]:
-            self.assertEqual(manager.managed_paths(host,"user",home=self.base)[0],self.base/dir/"skills/love")
-            self.assertEqual(manager.managed_paths(host,"project",self.base)[0],self.base/dir/"skills/love")
-        self.assertEqual(manager.managed_paths("generic","user",generic_root=self.base/"skills")[0],self.base/"skills/love")
+            expected=(base/dir/"skills/love",base/dir/".love-manager")
+            self.assertEqual(manager.managed_paths(host,"user",home=self.base),expected)
+            self.assertEqual(manager.managed_paths(host,"project",self.base),expected)
+        self.assertEqual(manager.managed_paths("generic","user",generic_root=self.base/"skills"),
+                         (base/"skills/love",base/".love-manager/skills"))
     def test_install_status(self):
         self.assertEqual(manager.status(self.target),"not installed")
         self.install();self.assertIn(manager.VERSION,manager.status(self.target))

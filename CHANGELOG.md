@@ -4,6 +4,7 @@
 - Consolidated five previously created demos, their source, synthetic fixtures, tests and reproducible HTMLs.
 - Added host onboarding (CLAUDE.md, AGENTS.md), documentation and unified repository verifier.
 - Made release builder consume the checked-in integrity manifest without needing a Git checkout; explicit developer refresh uses Git allowlist.
+- Corrected installer path assertions to compare canonical paths (including Windows 8.3 aliases); CI now reports all platforms independently.
 - Canonical Skill and portable installer unchanged from 0.1.2. No new creative scenes, license, native model E2E claim or tagged release.
 
 ## 0.1.2 — constructor
