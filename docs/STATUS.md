@@ -1,4 +1,6 @@
-# Status — v0.1.2 repository snapshot (2 January 2027)
+# Status: v0.1.3 Windows installer fix (2 January 2027)
+
+The shared installer now inherits destination ACLs when staging Windows installations and rollbacks. Version 0.1.3 changes installer behavior and release metadata only; canonical Skill bytes and component versions are unchanged. Local Windows verification passes, including destination DACL comparisons for both adapters across install, update and rollback, plus failed-update recovery. Fresh isolated native Codex activation reads installed references successfully and presents all five profiles and personalization choices. Claude authentication has not been changed. The following snapshot is historical v0.1.2 evidence, not a claim about current native testing.
 
 Canonical Skill and portable installer retained from local commit 129328b. Five external scene examples are implemented. Repository packaging, instructions, build/test orchestration and verified standalone HTML outputs are separate from the canonical package. Core bytes and version unchanged. This snapshot is prepared for the public source repository, not a tagged GitHub Release. No license selected.
 

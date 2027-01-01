@@ -12,6 +12,8 @@ Native discovery, the five-profile choice flow, personalization, music and optio
 
 ## Dual-host Windows check (2 January 2027)
 
+Isolated follow-up: a separate Git project in the normal user temporary directory, without repository instructions, was installed through the standard installer and invoked with native `$love` under `workspace-write`. Installed references could not be read. Elevated read-only ACL inspection showed the installed `love` directory and constructor reference grant only OWNER RIGHTS, SYSTEM and Administrators. The parent skills directory includes CodexSandboxUsers, but those permissions are absent from the installed tree. The installer stages through `TemporaryDirectory`, creates the new tree inside that directory and renames it into place; the restrictive staging ACL survives the rename. This is an installer ACL inheritance defect on Windows, not a Claude authentication dependency. No ACLs or Codex protections were changed. Native activation and generated-site browser QA remain blocked until the installer preserves appropriate destination read permissions and passes a fresh isolated retest.
+
 Both standard project adapters report version 0.1.2 with verified integrity. They share the canonical package, components, contracts and release manifest; host authentication is independent and Claude login is not a prerequisite for Codex use.
 
 Codex CLI 0.160.0 app-server discovery returned LOVE enabled with repo scope at `.agents/skills/love/SKILL.md`. The Windows probe now launches the resolved CLI path and terminates its own process tree before cleaning temporary databases. Native discovery does not prove a model E2E run.
