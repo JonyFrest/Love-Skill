@@ -1,6 +1,8 @@
 # Testing and engineering acceptance
 Run `python tools/repo.py verify` from the root. It requires Python 3.10+, Node 18+ (CI Node 22); on Windows use `py -3` or `python`. No packages or service credentials are required. This is an offline operation apart from loopback HTTP.
 
+Use `python tools/repo.py verify --report dist/verification.json` to save evidence from the current run. The JSON records the operating system, Python version, UTC timestamps, duration and completed verification stages. A failed or interrupted run preserves partial evidence and returns the original failure; it replaces any previous success at that destination. Tests may have platform-specific skips, so a passed test-suite stage means the suite succeeded, not that every test executed. Review console output for skips. Browser checks, native model E2E and full audits remain explicitly not run. The checked-in repository verification report is a historical snapshot and is not overwritten automatically.
+
 1. Heuristic scan of source files for private names in demo fixtures, common credential patterns, disallowed media/binaries and absolute machine paths. Must still review content before committing.
 2. Build Skill release from manifest hashes; clean project-scoped Codex (source) and Claude Code (digest-pinned archive) installs and verified status.
 3. Validate constructor brief and plan and route all five examples on both installed copies, checking exact profile, ready-for-plan, technical starter and no assertion of AI generation (10 routes).

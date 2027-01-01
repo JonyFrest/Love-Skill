@@ -1,10 +1,12 @@
 """LOVE repository entrypoint. No model calls, dependencies or non-loopback network."""
 import argparse
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -12,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from urllib.request import urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -76,11 +79,14 @@ def smoke_http(directory):
             require(response.status==200 and response.read()==(directory/"index.html").read_bytes(),"HTTP response mismatch")
     finally:
         server.shutdown();server.server_close();thread.join(timeout=2)
-def verify():
+def verify(checks=None):
+    if checks is None: checks=[]
     privacy()
+    checks.append("privacy-heuristic")
     # Package verified from the manifest without a Git checkout.
     py(ROOT/"installer/build_release.py")
     archive=ROOT/"dist/love.zip"; digest=hashlib.sha256(archive.read_bytes()).hexdigest()
+    checks.append("release-manifest-and-archive")
     with tempfile.TemporaryDirectory(prefix="love-verify-") as tmp:
         tmp=Path(tmp).resolve()
         installed={}
@@ -102,6 +108,7 @@ def verify():
                 route=json.loads(py(installed[host]/"scripts/constructor.py","route",brief,capture=True))
                 require(route["status"]=="ready-for-plan" and route["profileId"]==ident and route["templateId"]=="scene-starter" and route["sceneGenerated"] is False,"Incorrect route for "+ident)
             print(host+": clean install, 5 validated profile routes.")
+            checks.append(host+": install-integrity-and-five-routes")
         # Deterministically reproduce the already-created examples, not an AI generation claim.
         active=installed["codex"]
         for ident,filename in PROFILES.items():
@@ -126,14 +133,50 @@ def verify():
             py(active/"scripts/check-output.py",staging/"dist")
             smoke_http(staging/"dist")
             print(ident+": deterministic offline build, JS syntax, static smoke and localhost HTTP passed.")
+            checks.append(ident+": reproducible-build-syntax-static-http")
         for host in installed:
             py(ROOT/"love_skill.py","uninstall",host,"--scope","project","--project",tmp/host,"--yes")
             require(not installed[host].exists(),"Uninstall did not clean target")
+            checks.append(host+": uninstall")
     test()
+    checks.append("unit-test-suites")
     print("Repository verification passed: 2 managed hosts, 10 profile routes, 5 reproducible demos, all unit tests.")
+def verify_report(destination):
+    """Record this run, including completed stages when verification fails."""
+    destination=Path(destination)
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    report={
+        "schemaVersion":1,
+        "startedAt":datetime.now(timezone.utc).isoformat(),
+        "environment":{"system":platform.system(),"python":platform.python_version()},
+        "status":"running",
+        "passedChecks":[],
+        "notRun":["native-model-e2e","browser-visual-qa","full-accessibility-audit","security-audit"],
+    }
+    # Clear older success before running, including for an interrupted run.
+    destination.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    started=time.monotonic()
+    try:
+        verify(report["passedChecks"])
+        report["status"]="passed"
+    except BaseException as error:
+        report["status"]="failed"
+        # Do not record subprocess arguments or machine-specific paths.
+        report["failure"]={"type":type(error).__name__}
+        raise
+    finally:
+        report["finishedAt"]=datetime.now(timezone.utc).isoformat()
+        report["durationSeconds"]=round(time.monotonic()-started,3)
+        destination.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=["build","test","verify","privacy"])
+    p.add_argument("--report",type=Path,help="Write current verification results as JSON (verify only)")
     args=p.parse_args()
+    if args.report is not None:
+        if args.action!="verify":p.error("--report is only supported for verify")
+        verify_report(args.report)
+        return
     {"build":build,"test":test,"verify":verify,"privacy":privacy}[args.action]()
 if __name__=="__main__":main()
