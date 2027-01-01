@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gallery-story",
+  "kind": "scenario",
+  "version": "0.1.0",
+  "description": "Photo memories or relationship story",
+  "tags": [
+    "gallery-story"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "message"
+  ],
+  "resources": [],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

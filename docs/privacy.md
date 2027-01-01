@@ -1,0 +1,2 @@
+# Privacy
+No LOVE telemetry. No network unless an explicit GitHub release operation is requested. Host agents may have their own data handling; no privacy guarantee for host services. Private site generation must be outside the skill/repo. Explicitly authorize any private media processing externally and any publication; private links do not guarantee access control. No secrets, personal files, raw briefs or chat transcripts in release. Feedback is opt-in, anonymized, and manually shared only.

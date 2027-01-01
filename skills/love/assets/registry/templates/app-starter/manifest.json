@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "app-starter",
+  "kind": "template",
+  "version": "0.1.0",
+  "description": "Neutral technical scaffold for app",
+  "tags": [
+    "app"
+  ],
+  "compatibility": {
+    "profiles": [
+      "app"
+    ],
+    "requires": []
+  },
+  "inputs": [],
+  "resources": [
+    "templates/app"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

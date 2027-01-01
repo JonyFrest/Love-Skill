@@ -1,0 +1,21 @@
+{
+ "schemaVersion":1,
+ "skillVersion":"0.1.1",
+ "profile":"scene",
+ "artifactPaths":["Bloom_of_Words.html","index.html","content/config.json","reports/browser-results.json","reports/activation.md"],
+ "status":"partial",
+ "checkResults":[
+  {"name":"Static structure","status":"passed","evidence":"LOVE check-output.py, all pages pass."},
+  {"name":"Scene/config tests","status":"passed","evidence":"6 Node tests passed."},
+  {"name":"Core regression","status":"passed","evidence":"36 Python and 9 Node tests passed."},
+  {"name":"Browser interactions","status":"passed","evidence":"Chrome: bloom, replay, mouse drag, keyboard orbit, zoom, pause, static, letter, edit."},
+  {"name":"Responsive CSS viewports","status":"passed","evidence":"360/390/768/1440; document width no horizontal overflow; visual desktop/390 checked."},
+  {"name":"Preliminary performance","status":"passed","evidence":"1440 high avg 3.79 ms draw, low avg 1.75 ms; see browser-results.json."},
+  {"name":"Native discovery","status":"passed","evidence":"Installed Codex package enabled=true; patch upgrade verified."},
+  {"name":"Native model invocation","status":"not-run","evidence":"Thread initialization blocked by sandbox before model invocation."},
+  {"name":"Physical mobile and cross-browser QA","status":"not-run","evidence":"Cloud Chrome only; no physical touch or Firefox/WebKit."},
+  {"name":"Full accessibility and INP audit","status":"not-run","evidence":"Basic controls and fallback implemented; scheduler mocks for reduced motion; full audit belongs to stage 6."}
+ ],
+ "unresolvedIssues":["Native end-to-end model invocation unconfirmed","Physical device, cross-browser, import/export UI and INP checks pending","Cloud FPS does not establish physical-device performance"],
+ "publishReadiness":"not-requested"
+}

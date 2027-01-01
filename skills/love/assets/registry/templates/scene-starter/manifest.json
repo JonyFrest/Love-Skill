@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-starter",
+  "kind": "template",
+  "version": "0.1.0",
+  "description": "Neutral technical scaffold for scene",
+  "tags": [
+    "scene"
+  ],
+  "compatibility": {
+    "profiles": [
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [],
+  "resources": [
+    "templates/scene"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

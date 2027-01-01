@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "profileId": "bloom-of-words",
+  "phrase": "Есть чувства, которым тесно в словах.",
+  "names": {
+    "recipient": "",
+    "sender": ""
+  },
+  "languages": [
+    "ru"
+  ],
+  "palette": {
+    "background": "#100b13",
+    "primary": "#e08b9e",
+    "accent": "#ffe3bc",
+    "text": "#FFF3F0"
+  },
+  "letter": {
+    "mode": "own",
+    "text": "Пусть рядом с тобой всегда будет тепло. Пусть каждый новый день приносит больше света, нежности и радости. И пусть самые важные слова никогда не остаются несказанными."
+  },
+  "music": {
+    "mode": "none"
+  }
+}

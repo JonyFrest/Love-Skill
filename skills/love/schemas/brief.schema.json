@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "names": {
+      "type": "object"
+    },
+    "story": {
+      "type": "string"
+    },
+    "dates": {
+      "type": "object"
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "preferences": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "consent": {
+      "type": "object"
+    },
+    "creativeDelegation": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "purpose",
+    "language",
+    "message",
+    "media",
+    "preferences",
+    "constraints",
+    "consent",
+    "creativeDelegation"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "anniversary",
+  "kind": "scenario",
+  "version": "0.1.0",
+  "description": "Anniversary or relationship timeline",
+  "tags": [
+    "anniversary"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "message"
+  ],
+  "resources": [],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

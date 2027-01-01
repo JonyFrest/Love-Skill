@@ -1,0 +1,19 @@
+{
+  "status": "ready-for-plan",
+  "profileId": "love-universe",
+  "concept": "Original constellation with connected stars, selectable messages and gentle camera travel.",
+  "sceneReadiness": "planned",
+  "technicalProfile": "scene",
+  "templateId": "scene-starter",
+  "animationIds": [
+    "canvas-loop"
+  ],
+  "componentIds": [],
+  "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode.",
+  "music": {
+    "mode": "none",
+    "atmosphereId": null,
+    "assetStatus": "none"
+  },
+  "sceneGenerated": false
+}

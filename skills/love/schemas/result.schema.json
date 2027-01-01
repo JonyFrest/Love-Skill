@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "skillVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "profile": {
+      "enum": [
+        "static",
+        "app",
+        "scene"
+      ]
+    },
+    "artifactPaths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "partial",
+        "failed"
+      ]
+    },
+    "checkResults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not-run"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolvedIssues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publishReadiness": {
+      "enum": [
+        "not-requested",
+        "needs-approval",
+        "blocked",
+        "ready-for-review"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "skillVersion",
+    "profile",
+    "artifactPaths",
+    "status",
+    "checkResults",
+    "unresolvedIssues",
+    "publishReadiness"
+  ],
+  "additionalProperties": false
+}

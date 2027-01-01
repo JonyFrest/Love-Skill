@@ -1,0 +1,67 @@
+{
+  "version": "0.1.2",
+  "coreSourceCommit": "129328b",
+  "candidateDate": "2027-01-02",
+  "environment": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "node": "v24.24.0"
+  },
+  "unitTests": {
+    "corePython": 43,
+    "componentsJS": 9,
+    "heartOfWords": 8,
+    "heartOfPieces": 5,
+    "bloomOfWords": 6,
+    "loveUniverse": 6,
+    "endlessLove": 7,
+    "totalPassed": 84,
+    "failed": 0
+  },
+  "cleanInstall": {
+    "codexSource": "passed",
+    "claudeCodeArchiveDigestPinned": "passed",
+    "integrityStatus": "passed",
+    "uninstallBoth": "passed"
+  },
+  "profileRoutes": {
+    "passed": 10,
+    "expected": 10,
+    "briefAndPlanValidated": true,
+    "note": "Five profiles through each installed constructor. Routing does not render."
+  },
+  "demos": {
+    "passed": 5,
+    "expected": 5,
+    "offlineHTMLReproducedByteForByte": true,
+    "installedModuleParity": true,
+    "JSsyntax": true,
+    "staticSmoke": true,
+    "loopbackHTTP": true,
+    "note": "Fresh deterministic reproduction of previously generated examples, not native AI E2E."
+  },
+  "nativeDiscovery": {
+    "name": "love",
+    "enabled": true,
+    "scope": "repo",
+    "path": ".agents/skills/love/SKILL.md",
+    "displayName": "LOVE",
+    "check": "native discovery only"
+  },
+  "nativeModelE2E": {
+    "codex": "not-run in candidate; prior attempt blocked before model turn",
+    "claudeCode": "not-run; CLI not available"
+  },
+  "skillPackageSha256": "54f15325bcbb69244b1c234e5f4df5f33c876a08c0473d8b0ac323807106c4ad",
+  "privacyHeuristic": "passed; manual review still required",
+  "publicPush": false,
+  "externalMusic": false,
+  "licenseAdded": false,
+  "limitations": [
+    "Windows/macOS CI not run locally",
+    "Real GitHub release update mocked only",
+    "Browser QA historical not rerun for unchanged scenes",
+    "No full accessibility/security or physical-mobile performance audit",
+    "Native AI model E2E remains unverified"
+  ]
+}

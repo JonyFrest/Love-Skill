@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOVE"
+  short_description: "Create personalized romantic web experiences"
+  default_prompt: "Use $love to create an original romantic website from my idea."
+policy:
+  allow_implicit_invocation: true

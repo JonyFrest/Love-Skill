@@ -1,0 +1,7 @@
+{
+ "schemaVersion": 1, "profileId": "heart-of-words",
+ "phrase": "Ты мне нравишься", "names": {"recipient": "", "sender": ""},
+ "languages": ["ru","en","uz","es","fr","de","it","pt","tr","pl","nl","uk"],
+ "palette": {"background":"#100D13","primary":"#EF9DAB","accent":"#F7C9AB","text":"#FFF2EF"},
+ "letter": {"mode":"none"}, "music":{"mode":"none"}
+}

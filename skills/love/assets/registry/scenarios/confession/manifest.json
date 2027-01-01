@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "confession",
+  "kind": "scenario",
+  "version": "0.1.0",
+  "description": "Confession or dating invitation",
+  "tags": [
+    "confession"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "message"
+  ],
+  "resources": [],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

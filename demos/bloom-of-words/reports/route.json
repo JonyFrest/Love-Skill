@@ -1,0 +1,21 @@
+{
+  "status": "ready-for-plan",
+  "profileId": "bloom-of-words",
+  "concept": "Spatial flower made of curved petals and romantic words; bloom and orbit, following the stage 5 demonstration.",
+  "sceneReadiness": "demonstrated",
+  "technicalProfile": "scene",
+  "templateId": "scene-starter",
+  "animationIds": [
+    "canvas-loop"
+  ],
+  "componentIds": [
+    "reveal"
+  ],
+  "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode.",
+  "music": {
+    "mode": "none",
+    "atmosphereId": null,
+    "assetStatus": "none"
+  },
+  "sceneGenerated": false
+}

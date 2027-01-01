@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profileId": {
+      "enum": [
+        "heart-of-words",
+        "heart-of-pieces",
+        "bloom-of-words",
+        "love-universe",
+        "endless-love"
+      ]
+    },
+    "phrase": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "names": {
+      "type": "object",
+      "properties": {
+        "recipient": {
+          "type": "string"
+        },
+        "sender": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipient",
+        "sender"
+      ],
+      "additionalProperties": false
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+      }
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "required": [
+        "background",
+        "primary",
+        "accent",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "letter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "none"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "own"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "mode",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "ai-draft-requested"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "ai-draft"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "approved": {
+              "const": false
+            }
+          },
+          "required": [
+            "mode",
+            "text",
+            "approved"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "ai-draft"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "approved": {
+              "const": true
+            },
+            "approvedText": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "mode",
+            "text",
+            "approved",
+            "approvedText"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "music": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "none"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "atmosphere"
+            },
+            "atmosphereId": {
+              "enum": [
+                "gentle-piano",
+                "cinematic-ambient",
+                "warm-acoustic"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "atmosphereId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "user-audio"
+            },
+            "reference": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "authorized": {
+              "const": true
+            }
+          },
+          "required": [
+            "mode",
+            "reference",
+            "authorized"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "phrase",
+    "names",
+    "languages",
+    "palette",
+    "letter",
+    "music"
+  ],
+  "additionalProperties": false
+}

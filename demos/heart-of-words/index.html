@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Heart of Words · LOVE</title><link rel="stylesheet" href="./style.css"></head>
+<body style="background-color:#100D13;background-color:var(--bg,#100D13);color:var(--text,#FFF2EF)">
+<main id="main" class="experience" style="background-color:#100D13;background-color:var(--bg,#100D13);color:var(--text,#FFF2EF);min-height:100vh">
+  <header><a class="brand" href="#main" aria-label="Heart of Words, начало"><span class="mark">♥</span> HEART OF WORDS</a><button id="settings" class="quiet" aria-haspopup="dialog">Настройки</button></header>
+  <section class="stage" id="stage" tabindex="0" aria-label="Объёмное сердце из слов. Стрелки вращают, плюс и минус меняют масштаб, пробел останавливает.">
+    <canvas id="heart" aria-hidden="true"></canvas>
+    <div class="fallback" id="fallback" hidden></div>
+    <div class="stage-hint"><span class="dot"></span><span id="motionLabel">Вращайте сердце</span></div>
+  </section>
+  <section class="message"><p id="recipient" hidden></p><h1 id="phrase" dir="auto">Ты мне нравишься</h1><p id="subline">Одно чувство. Много языков.</p>
+    <div class="actions"><button id="replay" class="quiet" title="Раскрыть снова" aria-label="Раскрыть снова">↺</button><button id="pause" class="quiet" aria-pressed="false">Пауза</button><button id="out" class="quiet" aria-label="Отдалить">−</button><button id="in" class="quiet" aria-label="Приблизить">+</button><label class="quality"><span class="sr">Качество</span><select id="quality" aria-label="Качество"><option value="auto">Авто</option><option value="high">Детально</option><option value="low">Легко</option><option value="static">Без движения</option></select></label><button id="letterToggle" hidden aria-expanded="false" class="letter-button">Письмо</button></div>
+    <audio id="player" controls hidden preload="none"></audio>
+    <div id="letterPanel" class="letter" hidden><p id="letterText" dir="auto"></p><p id="sender" dir="auto"></p></div>
+    <details class="translations"><summary>Все фразы</summary><ul id="translationList"></ul></details>
+  </section>
+  <footer><span>LOVE / Heart of Words</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="configForm"><div class="dialog-head"><h2 id="editorTitle">Сделать своим</h2><button type="button" class="quiet" id="close" aria-label="Закрыть">×</button></div>
+  <label>Основной язык<select id="language"></select></label>
+  <label>Фразы по языкам <span class="micro">Одна строка: код языка | текст. Переводы редактируются вручную.</span><textarea id="phrases" rows="6" required></textarea></label>
+  <div class="pair"><label>Кому<input id="to" maxlength="70"></label><label>От кого<input id="from" maxlength="70"></label></div>
+  <fieldset><legend>Палитра</legend><div class="colors"><label>Фон<input type="color" id="background"></label><label>Слова<input type="color" id="primary"></label><label>Свет<input type="color" id="accent"></label><label>Текст<input type="color" id="text"></label></div></fieldset>
+  <label>Письмо (необязательно)<textarea id="letter" rows="3" maxlength="6000" placeholder="Напишите свои слова"></textarea></label>
+  <label>Музыка<select id="music"><option value="none">Без звука</option><option value="gentle-piano">Нежное фортепиано (выбор)</option><option value="cinematic-ambient">Кинематографический эмбиент (выбор)</option><option value="warm-acoustic">Тёплая акустика (выбор)</option><option value="user-audio">Свой локальный файл</option></select></label>
+  <div id="localAudio" hidden><label class="check"><input type="checkbox" id="authorized"> У меня есть разрешение использовать этот файл</label><label>Аудиофайл<input id="audioFile" type="file" accept="audio/*" disabled></label></div>
+  <p class="micro" id="musicHint">Атмосферы сохраняются как предпочтения, без встроенных треков.</p><p id="error" role="alert" class="error"></p>
+  <div class="dialog-actions"><button type="button" class="quiet" id="reset">Сбросить</button><button type="button" class="quiet" id="export">Скачать JSON</button><button type="submit" class="apply">Применить</button></div>
+  </form>
+</dialog>
+<script id="heart-config" type="application/json">{"primary": "ru", "recipient": "", "sender": "", "phrases": [["ru", "Ты мне нравишься"], ["en", "I like you"], ["uz", "Sen menga yoqasan"], ["es", "Me gustas"], ["fr", "Tu me plais"], ["de", "Du gefällst mir"], ["it", "Mi piaci"], ["pt", "Eu gosto de você"], ["tr", "Senden hoşlanıyorum"], ["pl", "Podobasz mi się"], ["nl", "Ik vind je leuk"], ["uk", "Ти мені подобаєшся"]], "palette": {"background": "#100D13", "primary": "#EF9DAB", "accent": "#F7C9AB", "text": "#FFF2EF"}, "letter": "", "music": "none"}</script>
+<script type="module" src="./main.js"></script>
+</body></html>

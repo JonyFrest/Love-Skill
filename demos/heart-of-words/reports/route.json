@@ -1,0 +1,19 @@
+{
+  "status": "ready-for-plan",
+  "profileId": "heart-of-words",
+  "concept": "Volumetric heart built from multilingual phrases on independently positioned text layers; preserve readable phrases and translations.",
+  "sceneReadiness": "planned",
+  "technicalProfile": "scene",
+  "templateId": "scene-starter",
+  "animationIds": [
+    "canvas-loop"
+  ],
+  "componentIds": [],
+  "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode.",
+  "music": {
+    "mode": "none",
+    "atmosphereId": null,
+    "assetStatus": "none"
+  },
+  "sceneGenerated": false
+}

@@ -1,0 +1,13 @@
+{
+ "environment":"Cloud Chrome; iframe CSS viewports, not physical devices; local preview, no publication",
+ "measurements":[
+  {"width":360,"height":844,"scrollWidth":345,"quality":"low","frames":39,"fps":18.6,"drawMs":1.82,"lcpMs":92,"cls":0},
+  {"width":390,"height":844,"scrollWidth":375,"quality":"low","frames":104,"fps":23.1,"drawMs":2.15,"lcpMs":88,"cls":0},
+  {"width":768,"height":900,"scrollWidth":753,"quality":"low (adaptive)","frames":65,"fps":29.5,"drawMs":1.91,"lcpMs":160,"cls":0},
+  {"width":1440,"height":900,"scrollWidth":1425,"quality":"high","frames":120,"fps":24,"drawMs":3.79,"lcpMs":1076,"cls":0},
+  {"width":1440,"height":900,"scrollWidth":1425,"quality":"low","frames":14,"fps":28,"drawMs":1.75,"lcpMs":1076,"cls":0}
+ ],
+ "method":"In-page QA measures average actual intervals between rendered frames and CPU draw call duration in rolling samples. LCP is initial navigation, not a new measurement on quality switch. CLS sum excludes recent input; after letter reveal observed 0.0019. FPS is cloud browser only and variable: samples have different lengths; no target device or lab guarantee.",
+ "checks":{"bloom":"passed","replay":"passed visually after selector timeout","mouseDrag":"passed","keyboardOrbit":"passed","zoom":"passed","pause":"passed (139 frames unchanged across checks)","static":"passed","letter":"passed","personalization":"passed (synthetic name and headline)","appConsoleErrors":"none observed","responsive":"passed CSS viewport and visual 390 px/desktop","touchPhysical":"not-run","firefoxWebkit":"not-run","INP":"not-run","fullAccessibilityAudit":"not-run","importExportBrowser":"not-run"},
+ "nativeActivation":"Codex skills/list enabled=true; thread/start blocked by bwrap NETLINK_ROUTE before model execution. Claude executable absent. Direct invocation of installed canonical SKILL.md/resources and verified workflow performed."
+}

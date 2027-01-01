@@ -1,0 +1,2 @@
+# Extending LOVE
+Add a manifest validated against module.schema.json under assets/registry/<kind-plural>/<id>/manifest.json; use a unique lowercase id and resources relative to assets. Declare inputs, supported profiles, capabilities, license, fallback, dependency IDs, checks. Registry loads dynamically and rejects invalid paths, missing resources, duplicate IDs and cycles. Extend assets, not SKILL.md unless the universal workflow changes. Test with synthetic examples, never publish real user media. Use SemVer and document compatibility changes.

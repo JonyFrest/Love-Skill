@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "birthday",
+  "kind": "scenario",
+  "version": "0.1.0",
+  "description": "Birthday greeting",
+  "tags": [
+    "birthday"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "message"
+  ],
+  "resources": [],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

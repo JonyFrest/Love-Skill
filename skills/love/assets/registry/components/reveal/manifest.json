@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "reveal",
+  "kind": "component",
+  "version": "0.1.0",
+  "description": "Accessible reveal toggle",
+  "tags": [
+    "reveal"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "button",
+    "panel"
+  ],
+  "resources": [
+    "components/love-components.js"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

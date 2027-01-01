@@ -1,0 +1,2 @@
+# Stage 5.4 background fix
+Opaque #100D13 fallback and palette background on html, body and root .experience; inline initial background and foreground; full-width root with viewport minimum height. Chrome computed background rgb(16, 13, 19) for all three elements both with direct navigation and embedded in a white-host iframe. Embedded screenshot inspected: dark root across viewport and readable labels. Actual ChatGPT Library preview renderer not independently tested. All 8 scene tests passed including new root-background regression. Existing geometry unchanged.

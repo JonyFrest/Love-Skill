@@ -1,0 +1,7 @@
+{
+ "primary":"ru","recipient":"","sender":"",
+ "phrases":[
+ ["ru","Ты мне нравишься"],["en","I like you"],["uz","Sen menga yoqasan"],["es","Me gustas"],["fr","Tu me plais"],["de","Du gefällst mir"],["it","Mi piaci"],["pt","Eu gosto de você"],["tr","Senden hoşlanıyorum"],["pl","Podobasz mi się"],["nl","Ik vind je leuk"],["uk","Ти мені подобаєшся"]],
+ "palette":{"background":"#100D13","primary":"#EF9DAB","accent":"#F7C9AB","text":"#FFF2EF"},
+ "letter":"","music":"none"
+}

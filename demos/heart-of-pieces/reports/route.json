@@ -1,0 +1,19 @@
+{
+  "status": "ready-for-plan",
+  "profileId": "heart-of-pieces",
+  "concept": "Heart assembled from differently sized spatial fragments; interactive assembly, not a text-layer heart.",
+  "sceneReadiness": "planned",
+  "technicalProfile": "scene",
+  "templateId": "scene-starter",
+  "animationIds": [
+    "canvas-loop"
+  ],
+  "componentIds": [],
+  "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode.",
+  "music": {
+    "mode": "none",
+    "atmosphereId": null,
+    "assetStatus": "none"
+  },
+  "sceneGenerated": false
+}

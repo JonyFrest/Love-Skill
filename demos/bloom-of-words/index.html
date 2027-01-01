@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="Цветок из слов, интерактивное романтическое письмо.">
+<title>Bloom of Words</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="wordmark" href="#main" aria-label="Bloom of Words, начало"><span class="mark" aria-hidden="true">✳</span> bloom<span class="brand-of"> of </span>words</a><button class="ghost settings-trigger" id="settingsOpen" type="button" aria-haspopup="dialog"><span class="icon" aria-hidden="true">⚙</span> Настройки</button></header>
+<main id="main">
+<section class="hero" aria-label="Интерактивное признание">
+<div class="intro">
+<p class="recipient" id="recipient" hidden></p>
+<h1 id="headline">Есть чувства, которым тесно в словах.</h1>
+<p class="subtitle" id="subtitle">Пусть они расцветут.</p>
+<button class="primary" id="bloom" type="button">Раскрыть цветок <span aria-hidden="true">↗</span></button>
+<button class="text-button" id="letterToggle" type="button" aria-controls="letter" aria-expanded="false">Прочитать письмо <span aria-hidden="true">→</span></button>
+</div>
+<div class="stage-wrap">
+<div class="stage" id="stage" tabindex="0" role="group" aria-label="Трёхмерный цветок. Стрелки вращают, плюс и минус приближают, пробел останавливает движение." aria-describedby="sceneHelp">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" id="fallback" hidden><div class="fallback-flower" aria-hidden="true">✳</div><p>Цветок из слов</p><p id="fallbackWords">Люблю тебя · Нежность · Тепло</p></div>
+<div class="scene-top"><span class="scene-name">Цветок из слов</span><span class="scene-status" id="sceneStatus" role="status">Готов к раскрытию</span></div>
+<div class="scene-help" id="sceneHelp">Вращайте цветок пальцем или мышью · масштаб — колесом</div>
+</div>
+<div class="controls" aria-label="Управление сценой">
+<div class="control-group"><button id="pause" type="button" aria-pressed="false" title="Пауза" aria-label="Пауза">Ⅱ</button><button id="replay" type="button" title="Начать заново" aria-label="Начать заново">↺</button><button id="zoomOut" type="button" title="Отдалить" aria-label="Отдалить">−</button><button id="zoomIn" type="button" title="Приблизить" aria-label="Приблизить">+</button></div>
+<label class="quality-label" for="quality">Качество <select id="quality"><option value="auto">Авто</option><option value="high">Высокое</option><option value="low">Лёгкое</option><option value="static">Без движения</option></select></label>
+</div>
+</div>
+</section>
+<section id="letter" class="letter" aria-labelledby="letterTitle" hidden>
+<h2 id="letterTitle">Самое важное</h2><p id="letterText">Пусть рядом с тобой всегда будет тепло.</p><p id="sender" class="signature" hidden></p>
+</section>
+<noscript><section class="letter"><h2>Самое важное</h2><p>Пусть рядом с тобой всегда будет тепло. Пусть каждый новый день приносит больше света, нежности и радости.</p><p>Для интерактивной сцены включите JavaScript.</p></section></noscript>
+</main>
+<footer><span>Bloom of Words</span><span>Создано с LOVE</span></footer>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<form id="settingsForm">
+<div class="dialog-head"><h2 id="settingsTitle">Настроить признание</h2><button id="settingsClose" type="button" aria-label="Закрыть настройки" class="ghost">✕</button></div>
+<p class="hint">Изменения остаются в этом браузере до перезагрузки. Сохраните JSON, чтобы использовать их снова.</p>
+<div class="fields"><label>Получатель<input id="editRecipient" maxlength="80" placeholder="Имя (необязательно)"></label><label>Отправитель<input id="editSender" maxlength="80" placeholder="Имя (необязательно)"></label></div>
+<label>Заголовок<textarea id="editHeadline" maxlength="180" rows="2" required></textarea></label>
+<label>Подзаголовок<input id="editSubtitle" maxlength="140"></label>
+<label>Письмо<textarea id="editLetter" maxlength="2400" rows="4" required></textarea></label>
+<label>Фразы на лепестках <span class="hint">Каждая фраза с новой строки</span><textarea id="editPhrases" maxlength="1600" rows="5" required></textarea></label>
+<div class="colors"><label>Фон<input type="color" id="editBackground"></label><label>Лепестки<input type="color" id="editRose"></label><label>Свет<input type="color" id="editLight"></label><label>Тени<input type="color" id="editDeep"></label></div>
+<div class="fields"><label>Скорость<input type="number" id="editSpeed" min=".25" max="2" step="any"></label><label>Частицы<input id="editParticles" type="number" min="0" max="350" step="1"></label></div>
+<p id="configError" role="alert" class="error" hidden></p>
+<div class="dialog-actions"><button class="primary" type="submit">Применить</button><button type="button" class="ghost" id="exportConfig">Скачать JSON</button><label class="file-label">Загрузить JSON<input id="importConfig" type="file" accept="application/json,.json"></label><button type="button" class="ghost" id="resetConfig">Сбросить</button></div>
+</form>
+</dialog>
+<script id="bloom-config" type="application/json">{"recipient": "", "sender": "", "headline": "Есть чувства, которым тесно в словах.", "subtitle": "Пусть они расцветут.", "letter": "Пусть рядом с тобой всегда будет тепло. Пусть каждый новый день приносит больше света, нежности и радости. И пусть самые важные слова никогда не остаются несказанными.", "phrases": ["Ты — мой свет", "Нежность", "Ты прекрасна", "Люблю тебя", "Тепло", "Береги себя", "Ты важна", "Быть рядом", "С тобой теплее", "Моё сердце", "Ты — вдохновение", "Счастье"], "palette": {"background": "#100b13", "rose": "#e08b9e", "light": "#ffe3bc", "deep": "#8c3e66"}, "motion": {"speed": 1, "particles": 220, "bloomDuration": 2400}}</script>
+<script type="module" src="./main.js"></script>
+</body></html>

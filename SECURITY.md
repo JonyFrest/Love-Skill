@@ -1,0 +1,2 @@
+# Security
+Do not run an untrusted installer. Verify archive SHA-256 against an independently trusted receipt; a checksum from the same untrusted channel is not authentication. The installer validates exact file lists, hashes, paths, archive bounds and managed installs; it refuses conflicts and modifications. It does not defend against an adversary with write access to the same local account or simultaneous external filesystem changes. Report issues privately to the maintainer when a channel is approved. No public vulnerability-report endpoint yet.

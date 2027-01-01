@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "relationship-timer",
+  "kind": "component",
+  "version": "0.1.0",
+  "description": "Elapsed time display",
+  "tags": [
+    "relationship-timer"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [
+    "start ISO timestamp with timezone"
+  ],
+  "resources": [
+    "components/love-components.js"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}

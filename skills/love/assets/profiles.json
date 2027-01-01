@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "heart-of-words",
+      "title": "Heart of Words",
+      "readiness": "planned",
+      "concept": "Volumetric heart built from multilingual phrases on independently positioned text layers; preserve readable phrases and translations.",
+      "technicalProfile": "scene",
+      "templateId": "scene-starter",
+      "animationIds": [
+        "canvas-loop"
+      ],
+      "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode."
+    },
+    {
+      "id": "heart-of-pieces",
+      "title": "Heart of Pieces",
+      "readiness": "planned",
+      "concept": "Heart assembled from differently sized spatial fragments; interactive assembly, not a text-layer heart.",
+      "technicalProfile": "scene",
+      "templateId": "scene-starter",
+      "animationIds": [
+        "canvas-loop"
+      ],
+      "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode."
+    },
+    {
+      "id": "bloom-of-words",
+      "title": "Bloom of Words",
+      "readiness": "demonstrated",
+      "concept": "Spatial flower made of curved petals and romantic words; bloom and orbit, following the stage 5 demonstration.",
+      "technicalProfile": "scene",
+      "templateId": "scene-starter",
+      "animationIds": [
+        "canvas-loop"
+      ],
+      "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode."
+    },
+    {
+      "id": "love-universe",
+      "title": "Love Universe",
+      "readiness": "planned",
+      "concept": "Original constellation with connected stars, selectable messages and gentle camera travel.",
+      "technicalProfile": "scene",
+      "templateId": "scene-starter",
+      "animationIds": [
+        "canvas-loop"
+      ],
+      "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode."
+    },
+    {
+      "id": "endless-love",
+      "title": "Endless Love",
+      "readiness": "planned",
+      "concept": "Spatial infinity loop with continuous flowing typography and particles; provide motion pause.",
+      "technicalProfile": "scene",
+      "templateId": "scene-starter",
+      "animationIds": [
+        "canvas-loop"
+      ],
+      "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "profileId": "heart-of-words",
+  "phrase": "Ты мой свет",
+  "names": {
+    "recipient": "",
+    "sender": ""
+  },
+  "languages": [
+    "ru",
+    "en",
+    "uz"
+  ],
+  "palette": {
+    "background": "#151019",
+    "primary": "#D88DA4",
+    "accent": "#F5C6A5",
+    "text": "#FFF3F0"
+  },
+  "letter": {
+    "mode": "ai-draft-requested"
+  },
+  "music": {
+    "mode": "atmosphere",
+    "atmosphereId": "gentle-piano"
+  }
+}

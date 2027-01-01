@@ -1,0 +1,19 @@
+{
+  "status": "ready-for-plan",
+  "profileId": "endless-love",
+  "concept": "Spatial infinity loop with continuous flowing typography and particles; provide motion pause.",
+  "sceneReadiness": "planned",
+  "technicalProfile": "scene",
+  "templateId": "scene-starter",
+  "animationIds": [
+    "canvas-loop"
+  ],
+  "componentIds": [],
+  "accessibilityFallback": "Readable HTML message and controls; reduced motion/static mode.",
+  "music": {
+    "mode": "none",
+    "atmosphereId": null,
+    "assetStatus": "none"
+  },
+  "sceneGenerated": false
+}

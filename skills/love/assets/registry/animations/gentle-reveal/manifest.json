@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "gentle-reveal",
+  "kind": "animation",
+  "version": "0.1.0",
+  "description": "One-shot entrance animation",
+  "tags": [
+    "motion",
+    "reveal"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static",
+      "app",
+      "scene"
+    ],
+    "requires": []
+  },
+  "inputs": [],
+  "resources": [
+    "animations/motion.js"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "reduced-motion",
+    "readable-text"
+  ]
+}

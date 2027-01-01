@@ -1,0 +1,8 @@
+{
+  "name": "love",
+  "enabled": true,
+  "scope": "repo",
+  "path": ".agents/skills/love/SKILL.md",
+  "displayName": "LOVE",
+  "check": "native discovery only"
+}

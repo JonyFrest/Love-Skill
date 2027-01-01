@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "concept": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scenarioIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "componentIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "animationIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "profile": {
+      "enum": [
+        "static",
+        "app",
+        "scene"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "content": {
+      "type": "object"
+    },
+    "accessibilityFallback": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvedMedia": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "concept",
+    "scenes",
+    "scenarioIds",
+    "componentIds",
+    "animationIds",
+    "profile",
+    "rationale",
+    "content",
+    "accessibilityFallback",
+    "checks",
+    "approvedMedia"
+  ],
+  "additionalProperties": false
+}

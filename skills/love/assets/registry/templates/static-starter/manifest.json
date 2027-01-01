@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "static-starter",
+  "kind": "template",
+  "version": "0.1.0",
+  "description": "Neutral technical scaffold for static",
+  "tags": [
+    "static"
+  ],
+  "compatibility": {
+    "profiles": [
+      "static"
+    ],
+    "requires": []
+  },
+  "inputs": [],
+  "resources": [
+    "templates/static"
+  ],
+  "fallback": "Accessible static message",
+  "license": "License pending owner approval; original project material",
+  "dependencies": [],
+  "checks": [
+    "keyboard",
+    "responsive"
+  ]
+}
