@@ -10,7 +10,8 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    if not shutil.which("codex"):
+    executable=shutil.which("codex")
+    if not executable:
         print("NOT RUN: Codex CLI not found"); return 2
     with tempfile.TemporaryDirectory() as tmp:
         project=Path(tmp)
@@ -23,7 +24,7 @@ def main():
             {"id":2,"method":"skills/list","params":{"cwds":[str(project)],"forceReload":True}}
         ]
         # Native app-server reads line-delimited JSON; keep stdin open for the responses.
-        p=subprocess.Popen(["codex","app-server"],cwd=project,env=dict(os.environ,CODEX_HOME=str(home)),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+        p=subprocess.Popen([executable,"app-server"],cwd=project,env=dict(os.environ,CODEX_HOME=str(home)),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
         import queue,threading
         q=queue.Queue()
         def read():
@@ -44,7 +45,11 @@ def main():
             assert Path(skills[0]["path"])==project/".agents/skills/love/SKILL.md"
             print(json.dumps({"name":"love","enabled":skills[0]["enabled"],"scope":skills[0]["scope"],"path":".agents/skills/love/SKILL.md","displayName":skills[0].get("interface",{}).get("displayName"),"check":"native discovery only"},indent=2))
         finally:
-            p.terminate();p.wait(timeout=5)
+            if os.name=="nt":
+                subprocess.run(["taskkill","/PID",str(p.pid),"/T","/F"],check=True,capture_output=True)
+            else:
+                p.terminate()
+            p.wait(timeout=5)
     return 0
 
 if __name__=="__main__":raise SystemExit(main())

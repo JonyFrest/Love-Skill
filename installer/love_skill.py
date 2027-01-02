@@ -1,4 +1,4 @@
-"""LOVE 0.1.2 portable installer. Python 3.10+, standard library only."""
+"""LOVE 0.1.3 portable installer. Python 3.10+, standard library only."""
 import argparse
 import contextlib
 import hashlib
@@ -13,9 +13,10 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
+import uuid
 import zipfile
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 ROOT = Path(__file__).resolve().parents[1]
 META = ".love-install.json"
 MAX = 20 * 1024 * 1024
@@ -106,7 +107,7 @@ def fetch(url):
     u=urllib.parse.urlsplit(url)
     require(u.scheme=="https" and u.hostname in {"github.com","api.github.com"} and not u.username,"Untrusted release URL")
     opener=urllib.request.build_opener(Redirect())
-    with opener.open(urllib.request.Request(url,headers={"User-Agent":"LOVE-installer/0.1.2"}),timeout=20) as r:
+    with opener.open(urllib.request.Request(url,headers={"User-Agent":"LOVE-installer/"+VERSION}),timeout=20) as r:
         data=r.read(MAX+1);require(len(data)<=MAX,"Download too large");return data
 
 def github_release(repo,tag,digest):
@@ -159,6 +160,30 @@ def write_tree(dest,m,files):
     (dest/META).write_text(json.dumps(m,indent=2)+"\n",encoding="utf-8")
     load_install(dest)
 
+@contextlib.contextmanager
+def staging_directory(parent,prefix):
+    """Stage on the target filesystem with its inherited Windows DACL.
+
+    Python's private temporary directory mode (0700) replaces the Windows
+    inherited DACL. Renaming its children preserves that restrictive ACL.
+    Ordinary mkdir inherits the project's existing policy instead; no ACL
+    changes or additional grants are made. POSIX retains private staging.
+    """
+    if os.name!="nt":
+        with tempfile.TemporaryDirectory(prefix=prefix,dir=parent) as directory:
+            yield Path(directory)
+        return
+    for attempt in range(100):
+        directory=parent/(prefix+uuid.uuid4().hex)
+        try: directory.mkdir()
+        except FileExistsError: continue
+        break
+    else: raise InstallError("Could not allocate staging directory")
+    try: yield directory
+    finally:
+        no_links(directory)
+        shutil.rmtree(directory)
+
 def activate(target,state,m,files,updating=False):
     no_links(target);no_links(state);target.parent.mkdir(parents=True,exist_ok=True)
     backup=state/"previous"
@@ -168,7 +193,7 @@ def activate(target,state,m,files,updating=False):
             old=load_install(target); require(version(m["version"])>version(old["version"]),"Update must increase version")
         else: require(not had,"Target exists; use update or choose a different scope")
         if backup.exists(): load_install(backup)
-        with tempfile.TemporaryDirectory(prefix=".love-stage-",dir=target.parent) as d:
+        with staging_directory(target.parent,".love-stage-") as d:
             work=Path(d);new=work/"new";new.mkdir();write_tree(new,m,files)
             previous=work/"old";older=work/"older"
             if backup.exists(): backup.rename(older)
@@ -188,7 +213,7 @@ def rollback(target,state):
     no_links(target); no_links(state)
     with locked(state):
         load_install(target);backup=state/"previous";load_install(backup)
-        with tempfile.TemporaryDirectory(prefix=".love-rollback-",dir=target.parent) as d:
+        with staging_directory(target.parent,".love-rollback-") as d:
             old=Path(d)/"old";target.rename(old)
             try:
                 backup.rename(target)

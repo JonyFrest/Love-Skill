@@ -1,5 +1,39 @@
 # Testing and engineering acceptance
+
+## v0.1.3 final Windows acceptance
+
+The installer ACL defect is fixed using inherited destination permissions on Windows, without changing system ACLs or disabling Codex sandboxing. Regression tests compare actual directory and reference-file DACLs against ordinary destination children after install, update and rollback for both adapters; interrupted update recovery and integrity checks remain covered.
+
+Windows CI diagnostic job 164978045096 captured the original helper failure: `Get-Acl` was found in `Microsoft.PowerShell.Security`, but the module could not be loaded (`CouldNotAutoloadMatchingModule`). This was a PowerShell module-autoload dependency in the test helper, not an ACL comparison failure. The final helper reads DACLs directly with `GetFileSecurityW` and fails on native API errors. No ACL assertions or host coverage were removed. The temporary stderr diagnostic was removed after collecting the evidence.
+
+A fresh external Windows project installed v0.1.3 through the standard installer. Native `$love` in Codex CLI 0.160.0 with `workspace-write` read installed references successfully, presented five profiles, personalization, optional letter and music. The repository's source instructions were absent. The same session validated a synthetic Love Universe brief with installed scripts, obtained `ready-for-plan`, and generated the original editable site "Among the Stars" using synthetic names, English/Russian, no letter and no audio. Output remains outside this repository. JavaScript syntax, installed static checker and local asset/fragment checks passed. The CLI later hit its usage limit after writing the finished site; completion evidence therefore includes independent browser QA rather than an assumed successful final model turn.
+
+Independent Chromium browser QA over loopback HTTP passed at 1440x900, 390x900 and 360x900: desktop grid and mobile block layouts, no horizontal overflow, readable content, EN/RU switching, constellation links and next-message controls, keyboard focus, pause/resume and reduced-motion mode. Desktop and mobile screenshots were inspected. Reload and language/message interaction produced no uncaught JavaScript errors. No audio/video elements were present. Earlier CLI headless Chrome/Edge attempts failed due to GPU startup; the later integrated browser checks supersede those not-run entries for Chromium. Firefox, WebKit, physical mobile and full accessibility/performance audits remain not run. Claude authentication was not changed; native Claude E2E remains deferred.
+
+Historical blockers and v0.1.2 evidence below are retained for traceability and do not override this v0.1.3 result.
+
+## Native Claude Code attempt (2 January 2027)
+
+Windows, Claude Code 2.1.325: the project installation made with the standard installer reports `installed 0.1.2 (integrity verified)`. A fresh native session invoked with `claude -p /love --output-format json` exited with code 1 before model execution. Authentication status reported `loggedIn: false`, `authMethod: none`. The native result reported `terminal_reason: api_error`, zero input/output tokens and this exact error:
+
+> Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
+
+Native discovery, the five-profile choice flow, personalization, music and optional letter, synthetic site generation and browser testing of that generated site remain unverified. No manual Skill reading was substituted for native activation. Resume this acceptance check after the account owner signs in with `claude auth login`; do not treat installer integrity or deterministic demo tests as native E2E evidence.
+
+## Automated verification
+
+## Dual-host Windows check (2 January 2027)
+
+Isolated follow-up: a separate Git project in the normal user temporary directory, without repository instructions, was installed through the standard installer and invoked with native `$love` under `workspace-write`. Installed references could not be read. Elevated read-only ACL inspection showed the installed `love` directory and constructor reference grant only OWNER RIGHTS, SYSTEM and Administrators. The parent skills directory includes CodexSandboxUsers, but those permissions are absent from the installed tree. The installer stages through `TemporaryDirectory`, creates the new tree inside that directory and renames it into place; the restrictive staging ACL survives the rename. This is an installer ACL inheritance defect on Windows, not a Claude authentication dependency. No ACLs or Codex protections were changed. Native activation and generated-site browser QA remain blocked until the installer preserves appropriate destination read permissions and passes a fresh isolated retest.
+
+Both standard project adapters report version 0.1.2 with verified integrity. They share the canonical package, components, contracts and release manifest; host authentication is independent and Claude login is not a prerequisite for Codex use.
+
+Codex CLI 0.160.0 app-server discovery returned LOVE enabled with repo scope at `.agents/skills/love/SKILL.md`. The Windows probe now launches the resolved CLI path and terminates its own process tree before cleaning temporary databases. Native discovery does not prove a model E2E run.
+
+A fresh `codex.cmd exec --ephemeral --sandbox read-only --json '$love'` reached the model and returned all five profile choices, personalization, optional letter and music choices. However, that launch also reported access denied while scanning the installed Skill and read canonical source through repository instructions. It is therefore fallback behavior, not verified native Skill activation or site-generation E2E. This distinction remains an acceptance blocker; Claude's separate expired-login blocker does not block Codex development.
 Run `python tools/repo.py verify` from the root. It requires Python 3.10+, Node 18+ (CI Node 22); on Windows use `py -3` or `python`. No packages or service credentials are required. This is an offline operation apart from loopback HTTP.
+
+Use `python tools/repo.py verify --report dist/verification.json` to save evidence from the current run. The JSON records the operating system, Python version, UTC timestamps, duration and completed verification stages. A failed or interrupted run preserves partial evidence and returns the original failure; it replaces any previous success at that destination. Tests may have platform-specific skips, so a passed test-suite stage means the suite succeeded, not that every test executed. Review console output for skips. Browser checks, native model E2E and full audits remain explicitly not run. The checked-in repository verification report is a historical snapshot and is not overwritten automatically.
 
 1. Heuristic scan of source files for private names in demo fixtures, common credential patterns, disallowed media/binaries and absolute machine paths. Must still review content before committing.
 2. Build Skill release from manifest hashes; clean project-scoped Codex (source) and Claude Code (digest-pinned archive) installs and verified status.

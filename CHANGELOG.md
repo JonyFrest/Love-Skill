@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2 January 2027)
+- Fixed Windows staging ACL inheritance in the shared installer for both adapters. Ordinary Windows directory creation inherits destination policy; POSIX staging remains private.
+- Preserved same-filesystem activation, verified integrity, locking, backup recovery and rollback. New installs and updates receive inherited destination permissions; prior backups retain their original ACLs.
+- Added both-host lifecycle, interrupted-update recovery and Windows DACL regression checks. No additional permissions are granted and no sandbox protections are disabled.
+
 ## 0.1.2 — repository source snapshot (2 January 2027)
 - Consolidated five previously created demos, their source, synthetic fixtures, tests and reproducible HTMLs.
 - Added host onboarding (CLAUDE.md, AGENTS.md), documentation and unified repository verifier.

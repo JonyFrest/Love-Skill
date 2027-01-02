@@ -1,4 +1,6 @@
-# LOVE Skill · v0.1.2
+# LOVE Skill · v0.1.3
+
+Version 0.1.3 repairs Windows installer ACL inheritance for both host adapters. The canonical Skill content and shared resources remain unchanged. New installations and updates inherit destination permissions without adding grants or disabling sandbox protections. Rollback preserves the prior installation, including its original ACLs; rolling back to an affected 0.1.2 tree can restore its access problem. Historical 0.1.2 evidence below remains labeled by version.
 
 LOVE is a reusable **Agent Skill** for creating original, personalized romantic websites using a coding agent. It is not an autonomous LLM, an API, a remote generator or a fixed website template. The host performs creative generation using the canonical instructions, validated briefs, module registry and reusable resources. Five complete offline demonstration projects are included.
 

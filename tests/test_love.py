@@ -1,6 +1,7 @@
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -87,7 +88,7 @@ class Installer(unittest.TestCase):
         self.m,self.f=manager.read_source(ROOT)
     def tearDown(self):self.tmp.cleanup()
     def install(self):manager.activate(self.target,self.state,self.m,self.f)
-    def next(self):return {**self.m,"version":"0.1.3"},self.f
+    def next(self):return {**self.m,"version":"0.1.4"},self.f
     def test_paths(self):
         # Windows may expose the temporary directory through an 8.3 alias.
         # The installer returns canonical absolute paths; compare both target
@@ -108,6 +109,61 @@ class Installer(unittest.TestCase):
         self.assertIn(self.next()[0]["version"],manager.status(self.target))
         manager.rollback(self.target,self.state);self.assertIn(manager.VERSION,manager.status(self.target))
         manager.rollback(self.target,self.state);self.assertIn(self.next()[0]["version"],manager.status(self.target))
+    def test_both_hosts_lifecycle_and_failed_update(self):
+        original=Path.rename
+        def failing(path,destination):
+            if path.name=="new":raise OSError("simulated activation failure")
+            return original(path,destination)
+        for host in ("codex","claude-code"):
+            with self.subTest(host=host):
+                target,state=manager.managed_paths(host,"project",self.base)
+                manager.activate(target,state,self.m,self.f)
+                manager.activate(target,state,*self.next(),updating=True)
+                newer={**self.m,"version":"0.1.5"}
+                with patch.object(Path,"rename",failing):
+                    with self.assertRaises(OSError):manager.activate(target,state,newer,self.f,updating=True)
+                self.assertEqual(manager.load_install(target)["version"],"0.1.4")
+                self.assertEqual(manager.load_install(state/"previous")["version"],self.m["version"])
+                manager.rollback(target,state)
+                self.assertEqual(manager.load_install(target),self.m)
+                self.assertFalse((state/"lock").exists())
+                self.assertFalse(list(target.parent.glob(".love-stage-*")))
+                self.assertFalse(list(target.parent.glob(".love-rollback-*")))
+
+    @unittest.skipUnless(os.name=="nt","Windows DACL inheritance")
+    def test_windows_acl_matches_destination_through_both_host_lifecycles(self):
+        def dacl(path):
+            # Windows CI cannot autoload Microsoft.PowerShell.Security in
+            # Windows PowerShell. Read the same DACL via the native API.
+            import ctypes
+            from ctypes import wintypes
+            get_security=ctypes.WinDLL("advapi32",use_last_error=True).GetFileSecurityW
+            get_security.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,ctypes.POINTER(wintypes.DWORD)]
+            get_security.restype=wintypes.BOOL
+            needed=wintypes.DWORD()
+            buffer=ctypes.create_string_buffer(65536)
+            if not get_security(str(path),4,buffer,len(buffer),ctypes.byref(needed)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            return buffer.raw[:needed.value]
+        for host in ("codex","claude-code"):
+            with self.subTest(host=host):
+                target,state=manager.managed_paths(host,"project",self.base)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                control=target.parent/"acl-control";control.mkdir()
+                control_file=control/"reference.txt";control_file.write_text("synthetic")
+                directory_acl,file_acl=dacl(control),dacl(control_file)
+                parent_acl=dacl(target.parent)
+                for operation in (
+                    lambda:manager.activate(target,state,self.m,self.f),
+                    lambda:manager.activate(target,state,*self.next(),updating=True),
+                    lambda:manager.rollback(target,state),
+                ):
+                    operation()
+                    self.assertEqual(dacl(target),directory_acl)
+                    self.assertEqual(dacl(target/"references"),directory_acl)
+                    self.assertEqual(dacl(target/"references/constructor.md"),file_acl)
+                    self.assertEqual(dacl(target.parent),parent_acl)
+                    manager.load_install(target)
     def test_uninstall_preserves_neighbor(self):
         self.install();manager.activate(self.target,self.state,*self.next(),updating=True)
         sibling=self.target.parent/"other";sibling.mkdir();(sibling/"x").write_text("keep")
