@@ -133,17 +133,27 @@ class Installer(unittest.TestCase):
     @unittest.skipUnless(os.name=="nt","Windows DACL inheritance")
     def test_windows_acl_matches_destination_through_both_host_lifecycles(self):
         def dacl(path):
-            env=dict(os.environ,LOVE_ACL_TEST_PATH=str(path))
-            result=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",
-                "(Get-Acl -LiteralPath $env:LOVE_ACL_TEST_PATH).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)"],
-                env=env,capture_output=True,text=True,check=True)
-            return result.stdout.strip()
+            import ctypes
+            from ctypes import wintypes
+            get_security=ctypes.WinDLL("advapi32",use_last_error=True).GetFileSecurityW
+            get_security.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,ctypes.POINTER(wintypes.DWORD)]
+            get_security.restype=wintypes.BOOL
+            needed=wintypes.DWORD()
+            buffer=ctypes.create_string_buffer(65536)
+            if not get_security(str(path),4,buffer,len(buffer),ctypes.byref(needed)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            return buffer.raw[:needed.value]
         for host in ("codex","claude-code"):
             with self.subTest(host=host):
                 target,state=manager.managed_paths(host,"project",self.base)
                 target.parent.mkdir(parents=True,exist_ok=True)
                 control=target.parent/"acl-control";control.mkdir()
                 control_file=control/"reference.txt";control_file.write_text("synthetic")
+                if host=="codex":
+                    probe=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",
+                        "(Get-Acl -LiteralPath $env:LOVE_ACL_TEST_PATH).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)"],
+                        env=dict(os.environ,LOVE_ACL_TEST_PATH=str(control)),capture_output=True,text=True)
+                    print("PowerShell ACL diagnostic:",probe.returncode,probe.stderr,flush=True)
                 directory_acl,file_acl=dacl(control),dacl(control_file)
                 parent_acl=dacl(target.parent)
                 for operation in (
