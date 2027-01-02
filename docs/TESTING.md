@@ -1,5 +1,17 @@
 # Testing and engineering acceptance
 
+## v0.1.3 final Windows acceptance
+
+The installer ACL defect is fixed using inherited destination permissions on Windows, without changing system ACLs or disabling Codex sandboxing. Regression tests compare actual directory and reference-file DACLs against ordinary destination children after install, update and rollback for both adapters; interrupted update recovery and integrity checks remain covered.
+
+Windows CI diagnostic job 164978045096 captured the original helper failure: `Get-Acl` was found in `Microsoft.PowerShell.Security`, but the module could not be loaded (`CouldNotAutoloadMatchingModule`). This was a PowerShell module-autoload dependency in the test helper, not an ACL comparison failure. The final helper reads DACLs directly with `GetFileSecurityW` and fails on native API errors. No ACL assertions or host coverage were removed. The temporary stderr diagnostic was removed after collecting the evidence.
+
+A fresh external Windows project installed v0.1.3 through the standard installer. Native `$love` in Codex CLI 0.160.0 with `workspace-write` read installed references successfully, presented five profiles, personalization, optional letter and music. The repository's source instructions were absent. The same session validated a synthetic Love Universe brief with installed scripts, obtained `ready-for-plan`, and generated the original editable site "Among the Stars" using synthetic names, English/Russian, no letter and no audio. Output remains outside this repository. JavaScript syntax, installed static checker and local asset/fragment checks passed. The CLI later hit its usage limit after writing the finished site; completion evidence therefore includes independent browser QA rather than an assumed successful final model turn.
+
+Independent Chromium browser QA over loopback HTTP passed at 1440x900, 390x900 and 360x900: desktop grid and mobile block layouts, no horizontal overflow, readable content, EN/RU switching, constellation links and next-message controls, keyboard focus, pause/resume and reduced-motion mode. Desktop and mobile screenshots were inspected. Reload and language/message interaction produced no uncaught JavaScript errors. No audio/video elements were present. Earlier CLI headless Chrome/Edge attempts failed due to GPU startup; the later integrated browser checks supersede those not-run entries for Chromium. Firefox, WebKit, physical mobile and full accessibility/performance audits remain not run. Claude authentication was not changed; native Claude E2E remains deferred.
+
+Historical blockers and v0.1.2 evidence below are retained for traceability and do not override this v0.1.3 result.
+
 ## Native Claude Code attempt (2 January 2027)
 
 Windows, Claude Code 2.1.325: the project installation made with the standard installer reports `installed 0.1.2 (integrity verified)`. A fresh native session invoked with `claude -p /love --output-format json` exited with code 1 before model execution. Authentication status reported `loggedIn: false`, `authMethod: none`. The native result reported `terminal_reason: api_error`, zero input/output tokens and this exact error:

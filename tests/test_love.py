@@ -133,6 +133,8 @@ class Installer(unittest.TestCase):
     @unittest.skipUnless(os.name=="nt","Windows DACL inheritance")
     def test_windows_acl_matches_destination_through_both_host_lifecycles(self):
         def dacl(path):
+            # Windows CI cannot autoload Microsoft.PowerShell.Security in
+            # Windows PowerShell. Read the same DACL via the native API.
             import ctypes
             from ctypes import wintypes
             get_security=ctypes.WinDLL("advapi32",use_last_error=True).GetFileSecurityW
@@ -149,11 +151,6 @@ class Installer(unittest.TestCase):
                 target.parent.mkdir(parents=True,exist_ok=True)
                 control=target.parent/"acl-control";control.mkdir()
                 control_file=control/"reference.txt";control_file.write_text("synthetic")
-                if host=="codex":
-                    probe=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",
-                        "(Get-Acl -LiteralPath $env:LOVE_ACL_TEST_PATH).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)"],
-                        env=dict(os.environ,LOVE_ACL_TEST_PATH=str(control)),capture_output=True,text=True)
-                    print("PowerShell ACL diagnostic:",probe.returncode,probe.stderr,flush=True)
                 directory_acl,file_acl=dacl(control),dacl(control_file)
                 parent_acl=dacl(target.parent)
                 for operation in (
